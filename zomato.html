@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodHub - Zomato Style</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f8f8;
+}
+
+.hero{
+    height:400px;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:10px;
+}
+
+.search-box{
+    width:60%;
+    margin-top:20px;
+}
+
+.search-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:40px 0;
+}
+
+.section-title{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.restaurant-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.rating{
+    background:green;
+    color:white;
+    padding:4px 8px;
+    border-radius:5px;
+    display:inline-block;
+}
+
+.price{
+    color:#e23744;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    background:#e23744;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#c81f38;
+}
+
+.cart{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+.cart h3{
+    color:#e23744;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="cart">
+    <h3>🛒 Cart</h3>
+    <p>Items: <span id="count">0</span></p>
+</div>
+
+<section class="hero">
+    <h1>FoodHub</h1>
+    <h2>Discover the best food near you</h2>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Restaurants...">
+    </div>
+</section>
+
+<div class="container">
+
+<h2 class="section-title">Popular Restaurants</h2>
+
+<div class="restaurant-grid" id="restaurantList">
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800">
+    <div class="card-content">
+        <h3>Pizza Palace</h3>
+        <span class="rating">4.5 ★</span>
+        <p>Italian, Pizza</p>
+        <p class="price">₹299</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800">
+    <div class="card-content">
+        <h3>Burger Town</h3>
+        <span class="rating">4.3 ★</span>
+        <p>Burger, Fast Food</p>
+        <p class="price">₹199</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800">
+    <div class="card-content">
+        <h3>Biryani House</h3>
+        <span class="rating">4.8 ★</span>
+        <p>Biryani, Indian</p>
+        <p class="price">₹249</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+</div>
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800">
+    <div class="card-content">
+        <h3>Healthy Bowl</h3>
+        <span class="rating">4.6 ★</span>
+        <p>Salad, Healthy</p>
+        <p class="price">₹180</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+    <p>FoodHub © 2026 | Inspired by Food Delivery Platforms</p>
+</footer>
+
+<script>
+let count = 0;
+
+function addToCart() {
+    count++;
+    document.getElementById("count").innerText = count;
+}
+
+document.getElementById("searchInput")
+.addEventListener("keyup", function() {
+
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+
+        if(text.includes(value)){
+            card.style.display = "block";
+        }else{
+            card.style.display = "none";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
